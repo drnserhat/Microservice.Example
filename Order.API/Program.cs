@@ -1,6 +1,8 @@
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
+using Order.API.Consumers;
 using Order.API.Models;
+using Shared;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,10 +17,25 @@ builder.Services.AddDbContext<OrderAPIDbContext>(options =>
 
 builder.Services.AddMassTransit(cfg =>
 {
+    cfg.AddConsumer<PaymentCompletedEventConsumer>();
+    cfg.AddConsumer<StockNotReservedEventConsumer>();
+    cfg.AddConsumer<PaymentFailedEventConsumer>();
     cfg.UsingRabbitMq((context, config) =>
     {
         config.Host(builder.Configuration["RabbitMQ"]);
         config.ConfigureEndpoints(context);
+        config.ReceiveEndpoint(RabbitMQSettings.Order_PaymentCompletedEvenQueue, e =>
+        {
+            e.ConfigureConsumer<PaymentCompletedEventConsumer>(context);
+        });
+        config.ReceiveEndpoint(RabbitMQSettings.Order_StockNotReservedEventQueue, e =>
+        {
+            e.ConfigureConsumer<StockNotReservedEventConsumer>(context);
+        });
+        config.ReceiveEndpoint(RabbitMQSettings.Order_PaymentFailedEventQueue, e =>
+        {
+            e.ConfigureConsumer<PaymentFailedEventConsumer>(context);
+        });
     });
 });
 var app = builder.Build();

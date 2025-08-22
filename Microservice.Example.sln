@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Stock.API", "Stock.API\Stock.API.csproj", "{B4D47912-5830-4C5C-9CE3-E00FC8C145AA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payment.API", "Payment.API\Payment.API.csproj", "{B073C7A3-7837-49EA-8033-36CC0DA5ACCF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{B4D47912-5830-4C5C-9CE3-E00FC8C145AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B4D47912-5830-4C5C-9CE3-E00FC8C145AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B4D47912-5830-4C5C-9CE3-E00FC8C145AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B073C7A3-7837-49EA-8033-36CC0DA5ACCF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B073C7A3-7837-49EA-8033-36CC0DA5ACCF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B073C7A3-7837-49EA-8033-36CC0DA5ACCF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B073C7A3-7837-49EA-8033-36CC0DA5ACCF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

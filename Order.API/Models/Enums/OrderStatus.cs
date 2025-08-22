@@ -2,7 +2,7 @@
 {
     public enum OrderStatus
     {
-        Compeleted,
+        Completed,
         Failed,
         Suspend
     }

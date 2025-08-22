@@ -48,7 +48,8 @@ namespace Order.API.Controllers
                 {
                     ProductId = items.ProductId,
                     Count = items.Count,
-                }).ToList()
+                }).ToList(),
+                TotalPrice = order.TotalPrice
             };
             await _publishEndpoint.Publish(orderCreatedEvent);
             return Ok(new { Message = "Order created successfully", Order = order });
